@@ -47,6 +47,25 @@ jobs:
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Validate secret format
+        env:
+          EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          key = os.environ.get("EMBEDDING_API_KEY", "")
+          problems = []
+          if not key:
+              problems.append("为空（Secret 未配置或名字不一致）")
+          if key != key.strip() or any(c.isspace() for c in key):
+              problems.append("含空白或换行（复制时带了空格/回车）")
+          if not key.isascii():
+              problems.append("含非 ASCII 字符（中文引号、全角字符等）")
+          if problems:
+              print("::error::EMBEDDING_API_KEY 格式不合法：" + "；".join(problems) + "。请到 Settings → Secrets and variables → Actions 更新该 secret，只粘贴 key 本身。")
+              sys.exit(1)
+          print("::notice::EMBEDDING_API_KEY 格式检查通过")
+          PY
       - run: python main.py ingest
       - name: Build index
         if: steps.net.outputs.ok == 'true'
@@ -91,6 +110,27 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
             echo "::notice::GitHub 托管 runner 连不上模型服务（${EMBEDDING_BASE_URL}），跳过夜间端到端评测；请在能访问该地址的网络里跑 python main.py eval && python scripts/ci_gate.py --report eval_report.md"
           fi
+      - name: Validate secret format
+        env:
+          EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          problems = []
+          for name in ("EMBEDDING_API_KEY", "LLM_API_KEY"):
+              key = os.environ.get(name, "")
+              if not key:
+                  problems.append(f"{name} 为空（Secret 未配置或名字不一致）")
+              elif key != key.strip() or any(c.isspace() for c in key):
+                  problems.append(f"{name} 含空白或换行（复制时带了空格/回车）")
+              elif not key.isascii():
+                  problems.append(f"{name} 含非 ASCII 字符（中文引号、全角字符等）")
+          if problems:
+              print("::error::Secret 格式不合法：" + "；".join(problems) + "。请到 Settings → Secrets and variables → Actions 更新，只粘贴 key 本身。")
+              sys.exit(1)
+          print("::notice::Secret 格式检查通过")
+          PY
       - run: python main.py ingest
       - name: Build index
         if: steps.net.outputs.ok == 'true'
