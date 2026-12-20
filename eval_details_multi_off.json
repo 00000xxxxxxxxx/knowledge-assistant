@@ -1,0 +1,233 @@
+[
+  {
+    "id": "m01",
+    "idx": 1,
+    "question": "那它什么时候会重新计算？",
+    "answer": "1. 计算属性在 Vue 中是基于它们的响应式依赖进行缓存的。只有当依赖的响应式属性发生变化时，计算属性才会重新计算。这意味着如果计算属性中的依赖没有变化，即使多次访问，计算属性也不会重新执行，从而提高性能 [1]。\n2. 计算属性返回的值是派生状态，每次源状态变化时，会创建一个新的快照。因此，计算属性在依赖的响应式状态发生变化时才会重新计算 [2]。\n3. Vue 的响应式系统通过 `whenDepsChange(update)` 函数来追踪依赖和变化。当一个变量被读取时，系统会追踪这个变量，并在变量变化时通知所有订阅了该变量的副作用重新执行 [3]。\n4. 在 Vue 的组合式 API 中，与 React Hooks 相比，Vue 的组合式 API 提供了更好的性能和开发体验。React Hooks 在组件每次更新时都会重新调用，而 Vue 的组合式 API 则不会 [5]。\n\n总结：Vue 的计算属性会在其依赖的响应式属性发生变化时重新计算，并且由于缓存机制，只有在依赖发生变化时才会重新执行，从而提高性能。",
+    "source": "vue-guide/essentials/computed.md",
+    "title_path": "计算属性 > 计算属性缓存 vs 方法",
+    "chunk_text": "标题：计算属性 > 计算属性缓存 vs 方法\n\n```js\nconst now = computed(() => Date.now())\n```\n\n</div>\n\n相比之下，方法调用**总是**会在重渲染发生时再次执行函数。\n\n为什么需要缓存呢？想象一下我们有一个非常耗性能的计算属性 `list`，需要循环一个巨大的数组并做许多计算逻辑，并且可能也有其他计算属性依赖于 `list`。没有缓存的话，我们会重复执行非常多次 `list` 的 getter，然而这实际上没有必要！如果你确定不需要缓存，那么也可以使用方法调用。",
+    "judge_supported": false,
+    "judge_reason": "资料未提供计算属性重新计算的具体条件"
+  },
+  {
+    "id": "m01",
+    "idx": 2,
+    "question": "那它什么时候会重新计算？",
+    "answer": "1. 计算属性在 Vue 中是基于它们的响应式依赖进行缓存的。只有当依赖的响应式属性发生变化时，计算属性才会重新计算。这意味着如果计算属性中的依赖没有变化，即使多次访问，计算属性也不会重新执行，从而提高性能 [1]。\n2. 计算属性返回的值是派生状态，每次源状态变化时，会创建一个新的快照。因此，计算属性在依赖的响应式状态发生变化时才会重新计算 [2]。\n3. Vue 的响应式系统通过 `whenDepsChange(update)` 函数来追踪依赖和变化。当一个变量被读取时，系统会追踪这个变量，并在变量变化时通知所有订阅了该变量的副作用重新执行 [3]。\n4. 在 Vue 的组合式 API 中，与 React Hooks 相比，Vue 的组合式 API 提供了更好的性能和开发体验。React Hooks 在组件每次更新时都会重新调用，而 Vue 的组合式 API 则不会 [5]。\n\n总结：Vue 的计算属性会在其依赖的响应式属性发生变化时重新计算，并且由于缓存机制，只有在依赖发生变化时才会重新执行，从而提高性能。",
+    "source": "vue-guide/essentials/computed.md",
+    "title_path": "计算属性 > 最佳实践 > 避免直接修改计算属性值",
+    "chunk_text": "标题：计算属性 > 最佳实践 > 避免直接修改计算属性值\n\n从计算属性返回的值是派生状态。可以把它看作是一个“临时快照”，每当源状态发生变化时，就会创建一个新的快照。更改快照是没有意义的，因此计算属性的返回值应该被视为只读的，并且永远不应该被更改——应该更新它所依赖的源状态以触发新的计算。",
+    "judge_supported": true,
+    "judge_reason": "依赖变化重新计算"
+  },
+  {
+    "id": "m01",
+    "idx": 3,
+    "question": "那它什么时候会重新计算？",
+    "answer": "1. 计算属性在 Vue 中是基于它们的响应式依赖进行缓存的。只有当依赖的响应式属性发生变化时，计算属性才会重新计算。这意味着如果计算属性中的依赖没有变化，即使多次访问，计算属性也不会重新执行，从而提高性能 [1]。\n2. 计算属性返回的值是派生状态，每次源状态变化时，会创建一个新的快照。因此，计算属性在依赖的响应式状态发生变化时才会重新计算 [2]。\n3. Vue 的响应式系统通过 `whenDepsChange(update)` 函数来追踪依赖和变化。当一个变量被读取时，系统会追踪这个变量，并在变量变化时通知所有订阅了该变量的副作用重新执行 [3]。\n4. 在 Vue 的组合式 API 中，与 React Hooks 相比，Vue 的组合式 API 提供了更好的性能和开发体验。React Hooks 在组件每次更新时都会重新调用，而 Vue 的组合式 API 则不会 [5]。\n\n总结：Vue 的计算属性会在其依赖的响应式属性发生变化时重新计算，并且由于缓存机制，只有在依赖发生变化时才会重新执行，从而提高性能。",
+    "source": "vue-guide/extras/reactivity-in-depth.md",
+    "title_path": "深入响应式系统 > 什么是响应性",
+    "chunk_text": "标题：深入响应式系统 > 什么是响应性\n\n```js\nwhenDepsChange(update)\n```\n\n这个 `whenDepsChange()` 函数有如下的任务：\n\n1. 当一个变量被读取时进行追踪。例如我们执行了表达式 `A0 + A1` 的计算，则 `A0` 和 `A1` 都被读取到了。\n\n2. 如果一个变量在当前运行的副作用中被读取了，就将该副作用设为此变量的一个订阅者。例如由于 `A0` 和 `A1` 在 `update()` 执行时被访问到了，则 `update()` 需要在第一次调用之后成为 `A0` 和 `A1` 的订阅者。\n\n3. 探测一个变量的变化。例如当我们给 `A0` 赋了一个新的值后，应该通知其所有订阅了的副作用重新执行。",
+    "judge_supported": true,
+    "judge_reason": "追踪依赖变化"
+  },
+  {
+    "id": "m01",
+    "idx": 5,
+    "question": "那它什么时候会重新计算？",
+    "answer": "1. 计算属性在 Vue 中是基于它们的响应式依赖进行缓存的。只有当依赖的响应式属性发生变化时，计算属性才会重新计算。这意味着如果计算属性中的依赖没有变化，即使多次访问，计算属性也不会重新执行，从而提高性能 [1]。\n2. 计算属性返回的值是派生状态，每次源状态变化时，会创建一个新的快照。因此，计算属性在依赖的响应式状态发生变化时才会重新计算 [2]。\n3. Vue 的响应式系统通过 `whenDepsChange(update)` 函数来追踪依赖和变化。当一个变量被读取时，系统会追踪这个变量，并在变量变化时通知所有订阅了该变量的副作用重新执行 [3]。\n4. 在 Vue 的组合式 API 中，与 React Hooks 相比，Vue 的组合式 API 提供了更好的性能和开发体验。React Hooks 在组件每次更新时都会重新调用，而 Vue 的组合式 API 则不会 [5]。\n\n总结：Vue 的计算属性会在其依赖的响应式属性发生变化时重新计算，并且由于缓存机制，只有在依赖发生变化时才会重新执行，从而提高性能。",
+    "source": "vue-guide/extras/composition-api-faq.md",
+    "title_path": "组合式 API 常见问答 > 和 React Hooks 的对比",
+    "chunk_text": "标题：组合式 API 常见问答 > 和 React Hooks 的对比\n\n组合式 API 提供了和 React Hooks 相同级别的逻辑组织能力，但它们之间有着一些重要的区别。\n\nReact Hooks 在组件每次更新时都会重新调用。这就产生了一些即使是经验丰富的 React 开发者也会感到困惑的问题。这也带来了一些性能问题，并且相当影响开发体验。例如：\n\n- Hooks 有严格的调用顺序，并不可以写在条件分支中。\n\n- React 组件中定义的变量会被一个钩子函数闭包捕获，若开发者传递了错误的依赖数组，它会变得“过期”。这导致了 React 开发者非常依赖 ESLint 规则以确保传递了正确的依赖，然而，这些规则往往不够智能，保持正确的代价过高，在一些边缘情况时会遇到令人头疼的、不必要的报错信息。\n\n- 昂贵的计算需要使用 `useMemo`，这也需要传入正确的依赖数组。\n\n- 在默认情况下，传递给子组件的事件处理函数会导致子组件进行不必要的更新。子组件默认更新，并需要显式的调用 `useCallback` 作优化。这个优化同样需要正确的依赖数组，并且几乎在任何时候都需要。忽视这一点会导致默认情况下对应用进行过度渲染，并可能在不知不觉中导致性能问题。\n\n- 要解决变量闭包导致的问题，再结合并发功能，使得很难推理出一段钩子代码是什么时候运行的，并且很不好处理需要在多次渲染间保持引用 (通过 `useRef`) 的可变状态。\n\n> 注意：上述一些与记忆化相关的问题可以通过即将推出的 [React Compiler](https://react.dev/learn/react-compiler) 解决。\n\n相比起来，Vue 的组合式 API：",
+    "judge_supported": false,
+    "judge_reason": "资料未提及缓存机制"
+  },
+  {
+    "id": "m02",
+    "idx": 1,
+    "question": "deep 选项是做什么用的？",
+    "answer": "1. `deep` 选项用于侦听器（watcher），它允许侦听对象内部属性的变化，即使这些属性被嵌套在多层对象中 [1]。\n2. 当设置为 `true` 时，Vue 会递归地遍历被侦听对象的所有属性，以便侦测到对象内部属性的变化 [1]。\n3. 在 Vue 3.5+ 中，`deep` 选项还可以是一个数字，表示最大遍历深度，即 Vue 应该遍历对象嵌套属性的级数 [1]。\n4. 使用深层侦听时，需要谨慎，因为它在大型数据结构上可能会造成较大的性能开销 [1]。",
+    "source": "vue-guide/essentials/watchers.md",
+    "title_path": "侦听器 > 深层侦听器",
+    "chunk_text": "标题：侦听器 > 深层侦听器\n\n```js\nwatch(\n  () => state.someObject,\n  (newValue, oldValue) => {\n    // 注意：`newValue` 此处和 `oldValue` 是相等的\n    // *除非* state.someObject 被整个替换了\n  },\n  { deep: true }\n)\n```\n\n</div>\n\n在 Vue 3.5+ 中，`deep` 选项还可以是一个数字，表示最大遍历深度——即 Vue 应该遍历对象嵌套属性的级数。\n\n:::warning 谨慎使用\n深度侦听需要遍历被侦听对象中的所有嵌套的属性，当用于大型数据结构时，开销很大。因此请只在必要时才使用它，并且要留意性能。\n:::",
+    "judge_supported": true,
+    "judge_reason": "资料提供关键信息"
+  },
+  {
+    "id": "m03",
+    "idx": 1,
+    "question": "那复选框组要怎么绑定？",
+    "answer": "1. 使用 `v-model` 指令绑定复选框组的值，可以将多个复选框绑定到一个数组上，数组中包含所有选中的复选框的值 [2]。\n2. 在 `<input>` 元素上使用 `v-model` 指令，并指定 `true-value` 和 `false-value` 属性来定义复选框选中时的值。例如，可以设置 `true-value=\"yes\"` 和 `false-value=\"no\"`，这样当复选框被选中时，`toggle` 的值会被设置为 `'yes'`，取消选择时设置为 `'no'` [1]。\n3. 如果需要动态绑定 `true-value` 和 `false-value`，可以使用 `v-bind` 指令（简写为 `:`）来动态绑定这些值 [1]。\n\n示例代码如下：\n\n```vue-html\n<input type=\"checkbox\" v-model=\"toggle\" true-value=\"yes\" false-value=\"no\" />\n```\n\n或者动态绑定：\n\n```vue-html\n<input type=\"checkbox\" v-model=\"toggle\" :true-value=\"dynamicTrueValue\" :false-value=\"dynamicFalseValue\" />\n```",
+    "source": "vue-guide/essentials/forms.md",
+    "title_path": "表单输入绑定 > 值绑定 > 复选框",
+    "chunk_text": "标题：表单输入绑定 > 值绑定 > 复选框\n\n```vue-html\n<input\n  type=\"checkbox\"\n  v-model=\"toggle\"\n  true-value=\"yes\"\n  false-value=\"no\" />\n```\n\n`true-value` 和 `false-value` 是 Vue 特有的 attributes，仅支持和 `v-model` 配套使用。这里 `toggle` 属性的值会在选中时被设为 `'yes'`，取消选择时设为 `'no'`。你同样可以通过 `v-bind` 将其绑定为其他动态值：\n\n```vue-html\n<input\n  type=\"checkbox\"\n  v-model=\"toggle\"\n  :true-value=\"dynamicTrueValue\"\n  :false-value=\"dynamicFalseValue\" />\n```\n\n:::tip 提示\n`true-value` 和 `false-value` attributes 不会影响 `value` attribute，因为浏览器在表单提交时，并不会包含未选择的复选框。为了保证这两个值 (例如：“yes”和“no”) 的其中之一被表单提交，请使用单选按钮作为替代。\n:::",
+    "judge_supported": true,
+    "judge_reason": "资料提供关键信息"
+  },
+  {
+    "id": "m03",
+    "idx": 2,
+    "question": "那复选框组要怎么绑定？",
+    "answer": "1. 使用 `v-model` 指令绑定复选框组的值，可以将多个复选框绑定到一个数组上，数组中包含所有选中的复选框的值 [2]。\n2. 在 `<input>` 元素上使用 `v-model` 指令，并指定 `true-value` 和 `false-value` 属性来定义复选框选中时的值。例如，可以设置 `true-value=\"yes\"` 和 `false-value=\"no\"`，这样当复选框被选中时，`toggle` 的值会被设置为 `'yes'`，取消选择时设置为 `'no'` [1]。\n3. 如果需要动态绑定 `true-value` 和 `false-value`，可以使用 `v-bind` 指令（简写为 `:`）来动态绑定这些值 [1]。\n\n示例代码如下：\n\n```vue-html\n<input type=\"checkbox\" v-model=\"toggle\" true-value=\"yes\" false-value=\"no\" />\n```\n\n或者动态绑定：\n\n```vue-html\n<input type=\"checkbox\" v-model=\"toggle\" :true-value=\"dynamicTrueValue\" :false-value=\"dynamicFalseValue\" />\n```",
+    "source": "vue-guide/essentials/forms.md",
+    "title_path": "表单输入绑定 > 基本用法 > 复选框",
+    "chunk_text": "标题：表单输入绑定 > 基本用法 > 复选框\n\n在这个例子中，`checkedNames` 数组将始终包含所有当前被选中的框的值。\n\n<div class=\"composition-api\">\n\n在演练场中尝试一下\n\n</div>\n<div class=\"options-api\">\n\n在演练场中尝试一下\n\n</div>",
+    "judge_supported": true,
+    "judge_reason": "资料提供基本用法"
+  },
+  {
+    "id": "m04",
+    "idx": 1,
+    "question": "那什么时候应该用后者？",
+    "answer": "1. 当首屏加载速度对应用非常重要时应该使用服务端渲染 (SSR) [1]。\n2. 如果你的应用预期有高流量，需要为相应的服务器负载做好准备，并采用合理的缓存策略时，应该使用 SSR [1]。\n3. 在开发内部的管理面板等对初始加载速度要求不高的应用时，不需要使用 SSR [1]。\n4. 当需要改善页面加载和更新性能时，应该考虑使用 Vue 的组合式 API 或其他性能优化技巧 [2]。\n5. 如果在 React 开发中遇到性能问题，如过度渲染、闭包捕获等，可以考虑使用 Vue 的组合式 API 来优化 [3]。\n6. 当使用 Vue 进行条件渲染时，如果 `v-if` 和 `v-for` 同时存在，应该避免同时使用，因为这样会影响性能 [4]。\n7. 在使用 Vue 的 Transition 组件进行动画时，如果动画仅由 JavaScript 执行，应该使用 `:css=\"false\"` 来提高性能 [5]。",
+    "source": "vue-guide/scaling-up/ssr.md",
+    "title_path": "服务端渲染 (SSR) > 总览 > 为什么要用 SSR？",
+    "chunk_text": "标题：服务端渲染 (SSR) > 总览 > 为什么要用 SSR？\n\n- 更高的服务端负载。在 Node.js 中渲染一个完整的应用要比仅仅托管静态文件更加占用 CPU 资源，因此如果你预期有高流量，请为相应的服务器负载做好准备，并采用合理的缓存策略。\n\n在为你的应用使用 SSR 之前，你首先应该问自己是否真的需要它。这主要取决于首屏加载速度对应用的重要程度。例如，如果你正在开发一个内部的管理面板，初始加载时的那额外几百毫秒对你来说并不重要，这种情况下使用 SSR 就没有太多必要了。然而，在内容展示速度极其重要的场景下，SSR 可以尽可能地帮你实现最优的初始加载性能。",
+    "judge_supported": true,
+    "judge_reason": "关键信息匹配"
+  },
+  {
+    "id": "m04",
+    "idx": 2,
+    "question": "那什么时候应该用后者？",
+    "answer": "1. 当首屏加载速度对应用非常重要时应该使用服务端渲染 (SSR) [1]。\n2. 如果你的应用预期有高流量，需要为相应的服务器负载做好准备，并采用合理的缓存策略时，应该使用 SSR [1]。\n3. 在开发内部的管理面板等对初始加载速度要求不高的应用时，不需要使用 SSR [1]。\n4. 当需要改善页面加载和更新性能时，应该考虑使用 Vue 的组合式 API 或其他性能优化技巧 [2]。\n5. 如果在 React 开发中遇到性能问题，如过度渲染、闭包捕获等，可以考虑使用 Vue 的组合式 API 来优化 [3]。\n6. 当使用 Vue 进行条件渲染时，如果 `v-if` 和 `v-for` 同时存在，应该避免同时使用，因为这样会影响性能 [4]。\n7. 在使用 Vue 的 Transition 组件进行动画时，如果动画仅由 JavaScript 执行，应该使用 `:css=\"false\"` 来提高性能 [5]。",
+    "source": "vue-guide/best-practices/performance.md",
+    "title_path": "性能优化 > 通用优化",
+    "chunk_text": "标题：性能优化 > 通用优化\n\n> 以下技巧能同时改善页面加载和更新性能。",
+    "judge_supported": true,
+    "judge_reason": "资料提及优化页面加载和更新性能"
+  },
+  {
+    "id": "m04",
+    "idx": 3,
+    "question": "那什么时候应该用后者？",
+    "answer": "1. 当首屏加载速度对应用非常重要时应该使用服务端渲染 (SSR) [1]。\n2. 如果你的应用预期有高流量，需要为相应的服务器负载做好准备，并采用合理的缓存策略时，应该使用 SSR [1]。\n3. 在开发内部的管理面板等对初始加载速度要求不高的应用时，不需要使用 SSR [1]。\n4. 当需要改善页面加载和更新性能时，应该考虑使用 Vue 的组合式 API 或其他性能优化技巧 [2]。\n5. 如果在 React 开发中遇到性能问题，如过度渲染、闭包捕获等，可以考虑使用 Vue 的组合式 API 来优化 [3]。\n6. 当使用 Vue 进行条件渲染时，如果 `v-if` 和 `v-for` 同时存在，应该避免同时使用，因为这样会影响性能 [4]。\n7. 在使用 Vue 的 Transition 组件进行动画时，如果动画仅由 JavaScript 执行，应该使用 `:css=\"false\"` 来提高性能 [5]。",
+    "source": "vue-guide/extras/composition-api-faq.md",
+    "title_path": "组合式 API 常见问答 > 和 React Hooks 的对比",
+    "chunk_text": "标题：组合式 API 常见问答 > 和 React Hooks 的对比\n\n组合式 API 提供了和 React Hooks 相同级别的逻辑组织能力，但它们之间有着一些重要的区别。\n\nReact Hooks 在组件每次更新时都会重新调用。这就产生了一些即使是经验丰富的 React 开发者也会感到困惑的问题。这也带来了一些性能问题，并且相当影响开发体验。例如：\n\n- Hooks 有严格的调用顺序，并不可以写在条件分支中。\n\n- React 组件中定义的变量会被一个钩子函数闭包捕获，若开发者传递了错误的依赖数组，它会变得“过期”。这导致了 React 开发者非常依赖 ESLint 规则以确保传递了正确的依赖，然而，这些规则往往不够智能，保持正确的代价过高，在一些边缘情况时会遇到令人头疼的、不必要的报错信息。\n\n- 昂贵的计算需要使用 `useMemo`，这也需要传入正确的依赖数组。\n\n- 在默认情况下，传递给子组件的事件处理函数会导致子组件进行不必要的更新。子组件默认更新，并需要显式的调用 `useCallback` 作优化。这个优化同样需要正确的依赖数组，并且几乎在任何时候都需要。忽视这一点会导致默认情况下对应用进行过度渲染，并可能在不知不觉中导致性能问题。\n\n- 要解决变量闭包导致的问题，再结合并发功能，使得很难推理出一段钩子代码是什么时候运行的，并且很不好处理需要在多次渲染间保持引用 (通过 `useRef`) 的可变状态。\n\n> 注意：上述一些与记忆化相关的问题可以通过即将推出的 [React Compiler](https://react.dev/learn/react-compiler) 解决。\n\n相比起来，Vue 的组合式 API：",
+    "judge_supported": false,
+    "judge_reason": "回答中未提及具体问题"
+  },
+  {
+    "id": "m04",
+    "idx": 4,
+    "question": "那什么时候应该用后者？",
+    "answer": "1. 当首屏加载速度对应用非常重要时应该使用服务端渲染 (SSR) [1]。\n2. 如果你的应用预期有高流量，需要为相应的服务器负载做好准备，并采用合理的缓存策略时，应该使用 SSR [1]。\n3. 在开发内部的管理面板等对初始加载速度要求不高的应用时，不需要使用 SSR [1]。\n4. 当需要改善页面加载和更新性能时，应该考虑使用 Vue 的组合式 API 或其他性能优化技巧 [2]。\n5. 如果在 React 开发中遇到性能问题，如过度渲染、闭包捕获等，可以考虑使用 Vue 的组合式 API 来优化 [3]。\n6. 当使用 Vue 进行条件渲染时，如果 `v-if` 和 `v-for` 同时存在，应该避免同时使用，因为这样会影响性能 [4]。\n7. 在使用 Vue 的 Transition 组件进行动画时，如果动画仅由 JavaScript 执行，应该使用 `:css=\"false\"` 来提高性能 [5]。",
+    "source": "vue-guide/essentials/conditional.md",
+    "title_path": "条件渲染 > `v-if` 和 `v-for`",
+    "chunk_text": "标题：条件渲染 > `v-if` 和 `v-for`\n\n当 `v-if` 和 `v-for` 同时存在于一个元素上的时候，`v-if` 会首先被执行。请查看[列表渲染指南](list#v-for-with-v-if)获取更多细节。\n\n::: warning 警告\n同时使用 `v-if` 和 `v-for` 是**不推荐的**，因为这样二者的优先级不明显。请查看[列表渲染指南](list#v-for-with-v-if)获得更多信息。\n:::",
+    "judge_supported": true,
+    "judge_reason": "资料明确指出不推荐同时使用v-if和v-for"
+  },
+  {
+    "id": "m04",
+    "idx": 5,
+    "question": "那什么时候应该用后者？",
+    "answer": "1. 当首屏加载速度对应用非常重要时应该使用服务端渲染 (SSR) [1]。\n2. 如果你的应用预期有高流量，需要为相应的服务器负载做好准备，并采用合理的缓存策略时，应该使用 SSR [1]。\n3. 在开发内部的管理面板等对初始加载速度要求不高的应用时，不需要使用 SSR [1]。\n4. 当需要改善页面加载和更新性能时，应该考虑使用 Vue 的组合式 API 或其他性能优化技巧 [2]。\n5. 如果在 React 开发中遇到性能问题，如过度渲染、闭包捕获等，可以考虑使用 Vue 的组合式 API 来优化 [3]。\n6. 当使用 Vue 进行条件渲染时，如果 `v-if` 和 `v-for` 同时存在，应该避免同时使用，因为这样会影响性能 [4]。\n7. 在使用 Vue 的 Transition 组件进行动画时，如果动画仅由 JavaScript 执行，应该使用 `:css=\"false\"` 来提高性能 [5]。",
+    "source": "vue-guide/built-ins/transition.md",
+    "title_path": "Transition > JavaScript 钩子",
+    "chunk_text": "标题：Transition > JavaScript 钩子\n\n在使用仅由 JavaScript 执行的动画时，最好是添加一个 `:css=\"false\"` prop。这显式地向 Vue 表明可以跳过对 CSS 过渡的自动探测。除了性能稍好一些之外，还可以防止 CSS 规则意外地干扰过渡效果：\n\n```vue-html{3}\n<Transition\n  ...\n  :css=\"false\"\n>\n  ...\n</Transition>\n```\n\n在有了 `:css=\"false\"` 后，我们就自己全权负责控制什么时候过渡结束了。这种情况下对于 `@enter` 和 `@leave` 钩子来说，回调函数 `done` 就是必须的。否则，钩子将被同步调用，过渡将立即完成。\n\n这里是使用 [GSAP 库](https://gsap.com/)执行动画的一个示例，你也可以使用任何你想要的库，比如 [Anime.js](https://animejs.com/) 或者 [Motion One](https://motion.dev/)：\n\n<JsHooks />\n\n<div class=\"composition-api\">\n\n在演练场中尝试一下\n\n</div>\n<div class=\"options-api\">\n\n在演练场中尝试一下\n\n</div>",
+    "judge_supported": true,
+    "judge_reason": "资料提供关键信息"
+  },
+  {
+    "id": "m05",
+    "idx": 1,
+    "question": "那 created 里能拿到 DOM 吗？",
+    "answer": "1. 在 Vue 的 `created` 钩子中，通常不能直接拿到 DOM。因为 `created` 钩子是在组件实例被创建之后、挂载之前执行的，此时 DOM 尚未生成。\n2. 如果需要在 `created` 钩子中访问 DOM，可以使用 `ref` 来注册元素或子组件的引用，然后在组件挂载后通过 `this.$refs` 来访问。\n3. 例如，使用组合式 API，可以在模板中注册一个 `ref`，然后在 `created` 钩子中通过 `ref` 的响应式引用来访问 DOM。\n\n来源编号：\n[1] [3]",
+    "source": "vue-guide/extras/reactivity-in-depth.md",
+    "title_path": "深入响应式系统 > Vue 中的响应性是如何工作的",
+    "chunk_text": "标题：深入响应式系统 > Vue 中的响应性是如何工作的\n\n```js\nimport { ref, computed } from 'vue'\n\nconst A0 = ref(0)\nconst A1 = ref(1)\nconst A2 = computed(() => A0.value + A1.value)\n\nA0.value = 2\n```\n\n在内部，`computed` 会使用响应式副作用来管理失效与重新计算的过程。\n\n那么，常见的响应式副作用的用例是什么呢？自然是更新 DOM！我们可以像下面这样实现一个简单的“响应式渲染”：\n\n```js\nimport { ref, watchEffect } from 'vue'\n\nconst count = ref(0)\n\nwatchEffect(() => {\n  document.body.innerHTML = `Count is: ${count.value}`\n})\n\n// 更新 DOM\ncount.value++\n```\n\n实际上，这与 Vue 组件保持状态和 DOM 同步的方式非常接近——每个组件实例创建一个响应式副作用来渲染和更新 DOM。当然，Vue 组件使用了比 `innerHTML` 更高效的方式来更新 DOM。这会在[渲染机制](./rendering-mechanism)一章中详细介绍。\n\n<div class=\"options-api\">",
+    "judge_supported": false,
+    "judge_reason": "资料未提及 created 钩子与 DOM 的关系"
+  },
+  {
+    "id": "m05",
+    "idx": 3,
+    "question": "那 created 里能拿到 DOM 吗？",
+    "answer": "1. 在 Vue 的 `created` 钩子中，通常不能直接拿到 DOM。因为 `created` 钩子是在组件实例被创建之后、挂载之前执行的，此时 DOM 尚未生成。\n2. 如果需要在 `created` 钩子中访问 DOM，可以使用 `ref` 来注册元素或子组件的引用，然后在组件挂载后通过 `this.$refs` 来访问。\n3. 例如，使用组合式 API，可以在模板中注册一个 `ref`，然后在 `created` 钩子中通过 `ref` 的响应式引用来访问 DOM。\n\n来源编号：\n[1] [3]",
+    "source": "vue-api/built-in-special-attributes.md",
+    "title_path": "内置的特殊 Attributes > ref",
+    "chunk_text": "标题：内置的特殊 Attributes > ref\n\n用于注册[模板引用](/guide/essentials/template-refs)。\n\n- **预期**：`string | Function`\n\n- **详细信息**\n\n  `ref` 用于注册元素或子组件的引用。\n\n  使用选项式 API，引用将被注册在组件的 `this.$refs` 对象里：\n\n```vue-html\n  <!-- 存储为 this.$refs.p -->\n  <p ref=\"p\">hello</p>\n  ```\n\n  使用组合式 API，引用将存储在与名字匹配的 ref 里：\n\n```vue\n  <script setup>\n  import { useTemplateRef } from 'vue'\n\n  const pRef = useTemplateRef('p')\n  </script>\n\n  <template>\n    <p ref=\"p\">hello</p>\n  </template>\n  ```\n\n  如果用于普通 DOM 元素，引用将是元素本身；如果用于子组件，引用将是子组件的实例。\n\n  或者 `ref` 可以接收一个函数值，用于对存储引用位置的完全控制：\n\n```vue-html\n  <ChildComponent :ref=\"(el) => child = el\" />\n  ```\n\n  关于 ref 注册时机的重要说明：因为 ref 本身是作为渲染函数的结果来创建的，必须等待组件挂载后才能对它进行访问。\n\n  `this.$refs` 也是非响应式的，因此你不应该尝试在模板中使用它来进行数据绑定。",
+    "judge_supported": true,
+    "judge_reason": "资料说明 ref 注册和访问方式"
+  },
+  {
+    "id": "m06",
+    "idx": 1,
+    "question": "子组件要怎么声明这些数据？",
+    "answer": "1. 子组件可以通过 `data` 函数声明响应式状态。这个函数返回的对象会被 Vue 的响应式系统进行包装，使得对象的所有顶层属性都可以被代理到组件实例上 [1]。\n2. 在使用 `<script setup>` 的单文件组件中，可以使用 `defineProps()` 宏来声明 props [5]。\n3. 如果没有使用 `<script setup>`，可以在组件的 `props` 选项中声明 props [5]。\n4. 对于插槽，子组件可以通过在 `<slot>` 标签上传递 attributes 来向插槽提供数据 [2]。\n5. 在组合式 API 中，可以通过 `setup()` 函数接收 `props` 作为参数来使用这些数据 [4]。\n\n总结来说，子组件可以通过以下方式声明数据：\n- 使用 `data` 函数声明响应式状态。\n- 使用 `defineProps()` 或 `props` 选项声明 props。\n- 通过插槽的 attributes 传递数据。",
+    "source": "vue-guide/essentials/reactivity-fundamentals.md",
+    "title_path": "响应式基础 > 声明响应式状态",
+    "chunk_text": "标题：响应式基础 > 声明响应式状态\n\n选用选项式 API 时，会用 `data` 选项来声明组件的响应式状态。此选项的值应为返回一个对象的函数。Vue 将在创建新组件实例的时候调用此函数，并将函数返回的对象用响应式系统进行包装。此对象的所有顶层属性都会被代理到组件实例 (即方法和生命周期钩子中的 `this`) 上。\n\n```js{2-6}\nexport default {\n  data() {\n    return {\n      count: 1\n    }\n  },\n\n  // `mounted` 是生命周期钩子，之后我们会讲到\n  mounted() {\n    // `this` 指向当前组件实例\n    console.log(this.count) // => 1\n\n    // 数据属性也可以被更改\n    this.count = 2\n  }\n}\n```\n\n在演练场中尝试一下\n\n这些实例上的属性仅在实例首次创建时被添加，因此你需要确保它们都出现在 `data` 函数返回的对象上。若所需的值还未准备好，在必要时也可以使用 `null`、`undefined` 或者其他一些值占位。\n\n虽然也可以不在 `data` 上定义，直接向组件实例添加新属性，但这个属性将无法触发响应式更新。\n\nVue 在组件实例上暴露的内置 API 使用 `$` 作为前缀。它同时也为内部属性保留 `_` 前缀。因此，你应该避免在顶层 `data` 上使用任何以这些字符作前缀的属性。",
+    "judge_supported": true,
+    "judge_reason": "资料明确说明data函数声明响应式状态"
+  },
+  {
+    "id": "m06",
+    "idx": 2,
+    "question": "子组件要怎么声明这些数据？",
+    "answer": "1. 子组件可以通过 `data` 函数声明响应式状态。这个函数返回的对象会被 Vue 的响应式系统进行包装，使得对象的所有顶层属性都可以被代理到组件实例上 [1]。\n2. 在使用 `<script setup>` 的单文件组件中，可以使用 `defineProps()` 宏来声明 props [5]。\n3. 如果没有使用 `<script setup>`，可以在组件的 `props` 选项中声明 props [5]。\n4. 对于插槽，子组件可以通过在 `<slot>` 标签上传递 attributes 来向插槽提供数据 [2]。\n5. 在组合式 API 中，可以通过 `setup()` 函数接收 `props` 作为参数来使用这些数据 [4]。\n\n总结来说，子组件可以通过以下方式声明数据：\n- 使用 `data` 函数声明响应式状态。\n- 使用 `defineProps()` 或 `props` 选项声明 props。\n- 通过插槽的 attributes 传递数据。",
+    "source": "vue-guide/components/slots.md",
+    "title_path": "插槽 Slots > 作用域插槽",
+    "chunk_text": "标题：插槽 Slots > 作用域插槽\n\n在上面的[渲染作用域](#render-scope)中我们讨论到，插槽的内容无法访问到子组件的状态。\n\n然而在某些场景下插槽的内容可能想要同时使用父组件域内和子组件域内的数据。要做到这一点，我们需要一种方法来让子组件在渲染时将一部分数据提供给插槽。\n\n事实上，我们确实可以这样做——可以像向组件传递 props 一样，向一个插槽的出口上传递 attributes。父级模板通过 `v-slot` 接收插槽 props，而子级模板在渲染时将 props 传递给插槽出口：\n\n```vue-html\n<!-- 父级模板 (用法) -->\n<ChildComponent v-slot=\"receivedProps\">\n  {{ receivedProps.text }} {{ receivedProps.count }}\n</ChildComponent>\n```\n\n```vue-html\n<!-- 子级模板 (插槽定义) -->\n<!-- 传入 props 渲染！ -->\n<slot\n  text=\"hello\"\n  :count=\"1\"\n/>\n```\n\n使用单个默认插槽和使用具名插槽时，接收插槽 props 的方式略有不同。上面的示例通过在 `ChildComponent` 标签上直接使用 `v-slot`，用单个默认插槽接收 props。\n\n![展示作用域插槽的图示：子组件将数据传回父级提供的插槽内容](./images/scoped-slots.svg)\n\n<!-- https://www.figma.com/file/QRneoj8eIdL1kw3WQaaEyc/scoped-slot -->\n\n<div class=\"composition-api\">\n\n在演练场中尝试一下\n\n</div>\n<div class=\"options-api\">\n\n在演练场中尝试一下",
+    "judge_supported": true,
+    "judge_reason": "提供插槽数据传递方法"
+  },
+  {
+    "id": "m06",
+    "idx": 4,
+    "question": "子组件要怎么声明这些数据？",
+    "answer": "1. 子组件可以通过 `data` 函数声明响应式状态。这个函数返回的对象会被 Vue 的响应式系统进行包装，使得对象的所有顶层属性都可以被代理到组件实例上 [1]。\n2. 在使用 `<script setup>` 的单文件组件中，可以使用 `defineProps()` 宏来声明 props [5]。\n3. 如果没有使用 `<script setup>`，可以在组件的 `props` 选项中声明 props [5]。\n4. 对于插槽，子组件可以通过在 `<slot>` 标签上传递 attributes 来向插槽提供数据 [2]。\n5. 在组合式 API 中，可以通过 `setup()` 函数接收 `props` 作为参数来使用这些数据 [4]。\n\n总结来说，子组件可以通过以下方式声明数据：\n- 使用 `data` 函数声明响应式状态。\n- 使用 `defineProps()` 或 `props` 选项声明 props。\n- 通过插槽的 attributes 传递数据。",
+    "source": "vue-guide/extras/composition-api-faq.md",
+    "title_path": "组合式 API 常见问答 > 和 React Hooks 的对比",
+    "chunk_text": "标题：组合式 API 常见问答 > 和 React Hooks 的对比\n\n- 仅调用 `setup()` 或 `<script setup>` 的代码一次。这使得代码更符合日常 JavaScript 的直觉，不需要担心闭包变量的问题。组合式 API 也并不限制调用顺序，还可以有条件地进行调用。\n\n- Vue 的响应性系统运行时会自动收集计算属性和侦听器的依赖，因此无需手动声明依赖。\n\n- 无需手动缓存回调函数来避免不必要的组件更新。Vue 细粒度的响应性系统能够确保在绝大部分情况下组件仅执行必要的更新。对 Vue 开发者来说几乎不怎么需要对子组件更新进行手动优化。\n\n我们承认 React Hooks 的创造性，它是组合式 API 的一个主要灵感来源。然而，它的设计也确实存在上面提到的问题，而 Vue 的响应性模型恰好提供了一种解决这些问题的方法。",
+    "judge_supported": false,
+    "judge_reason": "资料未提供 setup() 函数接收 props 的信息"
+  },
+  {
+    "id": "m06",
+    "idx": 5,
+    "question": "子组件要怎么声明这些数据？",
+    "answer": "1. 子组件可以通过 `data` 函数声明响应式状态。这个函数返回的对象会被 Vue 的响应式系统进行包装，使得对象的所有顶层属性都可以被代理到组件实例上 [1]。\n2. 在使用 `<script setup>` 的单文件组件中，可以使用 `defineProps()` 宏来声明 props [5]。\n3. 如果没有使用 `<script setup>`，可以在组件的 `props` 选项中声明 props [5]。\n4. 对于插槽，子组件可以通过在 `<slot>` 标签上传递 attributes 来向插槽提供数据 [2]。\n5. 在组合式 API 中，可以通过 `setup()` 函数接收 `props` 作为参数来使用这些数据 [4]。\n\n总结来说，子组件可以通过以下方式声明数据：\n- 使用 `data` 函数声明响应式状态。\n- 使用 `defineProps()` 或 `props` 选项声明 props。\n- 通过插槽的 attributes 传递数据。",
+    "source": "vue-guide/components/props.md",
+    "title_path": "Props > Props 声明",
+    "chunk_text": "标题：Props > Props 声明\n\n一个组件需要显式声明它所接受的 props，这样 Vue 才能知道外部传入的哪些是 props，哪些是透传 attribute (关于透传 attribute，我们会在[专门的章节](/guide/components/attrs)中讨论)。\n\n<div class=\"composition-api\">\n\n在使用 `<script setup>` 的单文件组件中，props 可以使用 `defineProps()` 宏来声明：\n\n```vue\n<script setup>\nconst props = defineProps(['foo'])\n\nconsole.log(props.foo)\n</script>\n```\n\n在没有使用 `<script setup>` 的组件中，props 可以使用 [`props`](/api/options-state#props) 选项来声明：\n\n```js\nexport default {\n  props: ['foo'],\n  setup(props) {\n    // setup() 接收 props 作为第一个参数\n    console.log(props.foo)\n  }\n}\n```\n\n注意传递给 `defineProps()` 的参数和提供给 `props` 选项的值是相同的，两种声明方式背后其实使用的都是 props 选项。\n\n</div>\n\n<div class=\"options-api\">\n\nprops 需要使用 [`props`](/api/options-state#props) 选项来定义：",
+    "judge_supported": true,
+    "judge_reason": "资料提供了声明props的方法"
+  },
+  {
+    "id": "m07",
+    "idx": 2,
+    "question": "getter 和 setter 分别在什么时候触发？",
+    "answer": "1. Getter 触发时机：getter 在访问一个响应式对象的属性时触发。例如，在 Vue 中，当计算属性需要根据响应式数据计算新值时，会触发对应属性的 getter [2]。\n\n2. Setter 触发时机：setter 在修改一个响应式对象的属性值时触发。例如，在 Vue 中，当通过计算属性设置新值时，如果计算属性定义了 setter，则 setter 会被调用 [2]。同样，在组件中使用 v-model 时，当输入框的值发生变化时，setter 会被触发 [5]。",
+    "source": "vue-guide/essentials/computed.md",
+    "title_path": "计算属性 > 可写计算属性",
+    "chunk_text": "标题：计算属性 > 可写计算属性\n\n计算属性默认是只读的。当你尝试修改一个计算属性时，你会收到一个运行时警告。只在某些特殊场景中你可能才需要用到“可写”的属性，你可以通过同时提供 getter 和 setter 来创建：\n\n<div class=\"options-api\">\n\n```js\nexport default {\n  data() {\n    return {\n      firstName: 'John',\n      lastName: 'Doe'\n    }\n  },\n  computed: {\n    fullName: {\n      // getter\n      get() {\n        return this.firstName + ' ' + this.lastName\n      },\n      // setter\n      set(newValue) {\n        // 注意：我们这里使用的是解构赋值语法\n        [this.firstName, this.lastName] = newValue.split(' ')\n      }\n    }\n  }\n}\n```\n\n现在当你再运行 `this.fullName = 'John Doe'` 时，setter 会被调用而 `this.firstName` 和 `this.lastName` 会随之更新。\n\n</div>\n\n<div class=\"composition-api\">",
+    "judge_supported": true,
+    "judge_reason": "资料提供了getter和setter的定义和用法"
+  },
+  {
+    "id": "m07",
+    "idx": 5,
+    "question": "getter 和 setter 分别在什么时候触发？",
+    "answer": "1. Getter 触发时机：getter 在访问一个响应式对象的属性时触发。例如，在 Vue 中，当计算属性需要根据响应式数据计算新值时，会触发对应属性的 getter [2]。\n\n2. Setter 触发时机：setter 在修改一个响应式对象的属性值时触发。例如，在 Vue 中，当通过计算属性设置新值时，如果计算属性定义了 setter，则 setter 会被调用 [2]。同样，在组件中使用 v-model 时，当输入框的值发生变化时，setter 会被触发 [5]。",
+    "source": "vue-guide/components/v-model.md",
+    "title_path": "组件 v-model > 基本用法 > 底层机制",
+    "chunk_text": "标题：组件 v-model > 基本用法 > 底层机制\n\n另一种在组件内实现 `v-model` 的方式是使用一个可写的，同时具有 getter 和 setter 的 `computed` 属性。`get` 方法需返回 `modelValue` prop，而 `set` 方法需触发相应的事件：\n\n```vue [CustomInput.vue]\n<script>\nexport default {\n  props: ['modelValue'],\n  emits: ['update:modelValue'],\n  computed: {\n    value: {\n      get() {\n        return this.modelValue\n      },\n      set(value) {\n        this.$emit('update:modelValue', value)\n      }\n    }\n  }\n}\n</script>\n\n<template>\n  <input v-model=\"value\" />\n</template>\n```\n\n</div>",
+    "judge_supported": true,
+    "judge_reason": "资料描述了setter触发机制"
+  },
+  {
+    "id": "m08",
+    "idx": 1,
+    "question": "那 .number 修饰符有什么作用？",
+    "answer": "`.number` 修饰符的作用是让用户输入的值自动转换为数字。在 `v-model` 后添加 `.number` 修饰符可以管理输入，使得输入框中的值被自动转换为数字类型。如果该值无法被 `parseFloat()` 处理，那么将返回原始值。特别是当输入为空时（例如用户清空输入字段之后），会返回一个空字符串。这种行为与 [DOM 属性 valueAsNumber](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLInputElement#valueasnumber) 有所不同。此外，`number` 修饰符会在输入框有 `type=\"number\"` 时自动启用 [1]。",
+    "source": "vue-guide/essentials/forms.md",
+    "title_path": "表单输入绑定 > 修饰符 > `.number`",
+    "chunk_text": "标题：表单输入绑定 > 修饰符 > `.number`\n\n如果你想让用户输入自动转换为数字，你可以在 `v-model` 后添加 `.number` 修饰符来管理输入：\n\n```vue-html\n<input v-model.number=\"age\" />\n```\n\n如果该值无法被 `parseFloat()` 处理，那么将返回原始值。特别是当输入为空时 (例如用户清空输入字段之后)，会返回一个空字符串。这种行为与 [DOM 属性 valueAsNumber](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLInputElement#valueasnumber) 有所不同。\n\n`number` 修饰符会在输入框有 `type=\"number\"` 时自动启用。",
+    "judge_supported": true,
+    "judge_reason": "资料提供关键信息"
+  }
+]

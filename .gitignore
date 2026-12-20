@@ -1,0 +1,17 @@
+# 密钥：绝不能提交（README 里是 .env.example 模板）
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# 生成物：CI 会重新 ingest / index，不需要入库
+data/parsed/
+data/index/
+traces/
+
+# 评测产物可保留，但报告里的批次时间会频繁变化；如需留档可取消下一行
+# eval_report.md

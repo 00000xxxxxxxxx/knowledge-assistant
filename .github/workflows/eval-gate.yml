@@ -1,0 +1,75 @@
+name: eval-gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 18 * * *"   # 每天 UTC 18:00（北京时间次日 02:00）跑一轮完整评测
+
+jobs:
+  unit-tests:
+    # 纯逻辑单测：不调模型、不需要密钥
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  retrieval:
+    # PR / push 只跑检索门禁：不调生成模型，几分钟内出结果
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python main.py ingest
+      - name: Build index
+        run: python main.py index
+        env:
+          EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
+      - name: Retrieval gate
+        run: python scripts/ci_gate.py
+        env:
+          EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
+
+  end-to-end:
+    # nightly：生成 + 引用判定都调模型，指标波动更大，容差也放宽到 3 个点
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python main.py ingest
+      - name: Build index
+        run: python main.py index
+        env:
+          EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
+      - name: Run evaluation
+        run: python main.py eval
+        env:
+          EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      - name: End-to-end gate
+        run: python scripts/ci_gate.py --report eval_report.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: |
+            eval_report.md
+            eval_details.json
+            retrieval_compare.md

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>企业知识助手 · Vue 3 文档</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --card: #ffffff;
+    --ink: #1c1c1a;
+    --muted: #6b6b66;
+    --line: #e3e3de;
+    --accent: #3b4cca;
+    --accent-soft: #eef0ff;
+    --ok: #1f7a4d;
+    --warn: #9a6700;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 80px; }
+  header h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: .2px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 24px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 76px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: #fcfcfa;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--accent); background: #fff; }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  button {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    cursor: pointer;
+  }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .meta { display: flex; gap: 10px; align-items: center; margin-top: 16px; font-size: 13px; color: var(--muted); }
+  .tag { border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+  .tag.ok { background: #e8f5ee; color: var(--ok); }
+  .tag.refuse { background: #fff4de; color: var(--warn); }
+  .answer {
+    margin-top: 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 15px;
+  }
+  .answer code {
+    background: #f1f1ec;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 13px;
+  }
+  .cite {
+    display: inline-block;
+    min-width: 16px;
+    text-align: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0 4px;
+    vertical-align: super;
+    line-height: 1.4;
+  }
+  h2 { font-size: 15px; margin: 28px 0 10px; color: var(--muted); font-weight: 600; }
+  .src {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: var(--card);
+  }
+  .src .head { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+  .src .title { font-weight: 600; font-size: 14px; }
+  .src .path { color: var(--muted); font-size: 12px; font-family: Consolas, monospace; }
+  .src .scores { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .src pre {
+    margin: 8px 0 0;
+    max-height: 150px;
+    overflow: auto;
+    background: #fafaf7;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #3d3d39;
+  }
+  .hidden { display: none; }
+  .error { color: #b42318; background: #fef3f2; border: 1px solid #fecdca; border-radius: 8px; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
+  .thread { margin-top: 18px; border-left: 3px solid #e5e2d9; padding-left: 14px; }
+  .turn { margin-bottom: 10px; font-size: 13px; }
+  .turn-q { color: var(--muted); margin-bottom: 2px; }
+  .turn-a { color: #3d3d39; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>企业知识助手</h1>
+    <p>检索 Vue 3 中文文档，回答必须带出处；资料不足时明确拒答，不编造。</p>
+  </header>
+
+  <div class="panel">
+    <textarea id="q" placeholder="例如：给 props 里的对象设置默认值时，为什么必须用工厂函数？"></textarea>
+    <div class="row">
+      <button id="ask">提问</button>
+      <span id="hint" class="meta" style="margin:0">按 Ctrl + Enter 也可提交</span>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="thread" class="thread hidden"></div>
+
+  <div id="error" class="error hidden"></div>
+
+  <div id="result" class="hidden">
+    <div class="meta">
+      <span id="status" class="tag ok">已回答</span>
+      <span id="latency"></span>
+      <span id="count"></span>
+    </div>
+    <div id="answer" class="answer"></div>
+    <h2>参考来源</h2>
+    <div id="sources"></div>
+  </div>
+
+  <footer>语料：Vue 3 中文官方文档（81 篇）· 检索：向量 + BM25 + RRF · 生成：DeepSeek</footer>
+</div>
+
+<script>
+const EXAMPLES = [
+  "给 props 里的对象或数组设置默认值时，为什么非得用工厂函数返回？",
+  "Vue 靠什么机制自动更新页面？",
+  "用 declare module 'vue' 扩展类型时，为什么要加 export {}？",
+  "Vue 3 官方付费技术支持的年费是多少？"
+];
+
+const $ = (id) => document.getElementById(id);
+
+// 多轮：只保留最近 5 轮，与后端 rewrite_max_history 默认值一致
+const MAX_TURNS = 5;
+const thread = [];
+
+function renderThread() {
+  const box = $("thread");
+  box.textContent = "";
+  if (!thread.length) {
+    box.classList.add("hidden");
+    return;
+  }
+  box.classList.remove("hidden");
+  for (const t of thread) {
+    const item = document.createElement("div");
+    item.className = "turn";
+    const q = document.createElement("div");
+    q.className = "turn-q";
+    q.textContent = "问：" + t.question;
+    const a = document.createElement("div");
+    a.className = "turn-a";
+    a.textContent = t.refused
+      ? "（资料不足，已拒答）"
+      : t.answer.slice(0, 140) + (t.answer.length > 140 ? " …" : "");
+    item.append(q, a);
+    box.appendChild(item);
+  }
+}
+
+function renderAnswer(el, text) {
+  el.textContent = "";
+  const parts = text.split(/(\[\d+\])/g);
+  for (const part of parts) {
+    const m = part.match(/^\[(\d+)\]$/);
+    if (m) {
+      const span = document.createElement("span");
+      span.className = "cite";
+      span.textContent = m[1];
+      el.appendChild(span);
+    } else {
+      el.appendChild(document.createTextNode(part));
+    }
+  }
+}
+
+function renderSources(list) {
+  const box = $("sources");
+  box.textContent = "";
+  for (const s of list) {
+    const card = document.createElement("div");
+    card.className = "src";
+    const head = document.createElement("div");
+    head.className = "head";
+    const left = document.createElement("div");
+    const title = document.createElement("div");
+    title.className = "title";
+    title.textContent = "[" + s.idx + "] " + s.title_path;
+    const path = document.createElement("div");
+    path.className = "path";
+    path.textContent = s.source + " · " + s.kind;
+    left.append(title, path);
+    const scores = document.createElement("div");
+    scores.className = "scores";
+    scores.textContent = "cos " + s.vector_score.toFixed(3);
+    head.append(left, scores);
+    const pre = document.createElement("pre");
+    pre.textContent = s.text.length > 700 ? s.text.slice(0, 700) + " …" : s.text;
+    card.append(head, pre);
+    box.appendChild(card);
+  }
+}
+
+async function ask() {
+  const q = $("q").value.trim();
+  if (!q) return;
+  const btn = $("ask");
+  btn.disabled = true;
+  $("error").classList.add("hidden");
+  try {
+    const resp = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        question: q,
+        history: thread.map((t) => ({ question: t.question, answer: t.answer }))
+      })
+    });
+    if (!resp.ok) {
+      let msg = "HTTP " + resp.status;
+      const body = await resp.text();
+      try { msg += " · " + (JSON.parse(body).detail || body); }
+      catch { msg += " · " + body.slice(0, 200); }
+      throw new Error(msg);
+    }
+    const data = await resp.json();
+    $("result").classList.remove("hidden");
+    const status = $("status");
+    status.textContent = data.refused ? "已拒答（资料不足）" : "已回答";
+    status.className = "tag " + (data.refused ? "refuse" : "ok");
+    $("latency").textContent = "耗时 " + (data.total_latency_ms / 1000).toFixed(1) + "s";
+    $("count").textContent = data.sources.length ? "引用 " + data.sources.length + " 条片段" : "";
+    renderAnswer($("answer"), data.answer);
+    renderSources(data.sources);
+    thread.push({ question: q, answer: data.answer, refused: data.refused });
+    if (thread.length > MAX_TURNS) thread.shift();
+    renderThread();
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) {
+    $("error").textContent = "请求失败：" + err.message;
+    $("error").classList.remove("hidden");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+for (const text of EXAMPLES) {
+  const chip = document.createElement("span");
+  chip.className = "chip";
+  chip.textContent = text;
+  chip.onclick = () => { $("q").value = text; ask(); };
+  $("chips").appendChild(chip);
+}
+
+$("ask").onclick = ask;
+$("q").addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") ask();
+});
+</script>
+</body>
+</html>

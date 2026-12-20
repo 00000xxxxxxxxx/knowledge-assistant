@@ -1,0 +1,178 @@
+[
+  {
+    "id": "m01",
+    "idx": 1,
+    "question": "那它什么时候会重新计算？",
+    "answer": "1. 当计算属性所依赖的数据发生变化时，计算属性会重新计算。例如，如果计算属性依赖于一个响应式引用（如 `ref`）或响应式对象（如 `reactive`），当这些响应式数据的变化时，计算属性会自动重新计算 [1]。\n2. 在模板中使用计算属性时，如果依赖的数据发生变化，Vue 会自动检测到并重新计算计算属性。例如，如果 `this.author.books` 改变，依赖于它的 `this.publishedBooksMessage` 也会更新 [3]。\n3. 在 Vue 3.4 及更高版本中，计算属性仅在计算值较前一个值发生更改时才会触发副作用。这意味着如果计算属性的值没有变化，即使依赖的数据发生变化，计算属性也不会重新计算 [4]。\n4. 如果计算属性在每次计算时都创建一个新对象，即使对象的内容没有变化，Vue 也无法知道新旧值相同，因此会重新计算。为了优化性能，可以通过手动比较新旧值来避免不必要的重新计算 [5]。\n\n综上所述，计算属性会在以下情况下重新计算：\n- 依赖的响应式数据发生变化。\n- 计算属性的值与前一个值不同。\n- 在 Vue 3.4 及更高版本中，只有在计算值发生变化时才会重新计算。",
+    "source": "vue-api/options-state.md",
+    "title_path": "状态选项 > computed",
+    "chunk_text": "标题：状态选项 > computed\n\n用于声明要在组件实例上暴露的计算属性。\n\n- **类型**\n\n```ts\n  interface ComponentOptions {\n    computed?: {\n      [key: string]: ComputedGetter<any> | WritableComputedOptions<any>\n    }\n  }\n\n  type ComputedGetter<T> = (\n    this: ComponentPublicInstance,\n    vm: ComponentPublicInstance,\n    previous?: T\n  ) => T\n\n  type ComputedSetter<T> = (\n    this: ComponentPublicInstance,\n    value: T\n  ) => void\n\n  type WritableComputedOptions<T> = {\n    get: ComputedGetter<T>\n    set: ComputedSetter<T>\n  }\n  ```\n\n- **详细信息**\n\n  该选项接收一个对象，其中键是计算属性的名称，值是一个计算属性 getter，或一个具有 `get` 和 `set` 方法的对象 (用于声明可写的计算属性)。\n\n  所有的 getters 和 setters 会将它们的 `this` 上下文自动绑定为组件实例。\n\n  注意，如果你为一个计算属性使用了箭头函数，则 `this` 不会指向该组件实例，不过你仍然可以通过该函数的第一个参数来访问实例：\n\n```js\n  export default {\n    computed: {\n      aDouble: (vm) => vm.a * 2\n    }\n  }\n  ```\n\n- **示例**",
+    "judge_supported": false,
+    "judge_reason": "缺乏关键信息"
+  },
+  {
+    "id": "m01",
+    "idx": 3,
+    "question": "那它什么时候会重新计算？",
+    "answer": "1. 当计算属性所依赖的数据发生变化时，计算属性会重新计算。例如，如果计算属性依赖于一个响应式引用（如 `ref`）或响应式对象（如 `reactive`），当这些响应式数据的变化时，计算属性会自动重新计算 [1]。\n2. 在模板中使用计算属性时，如果依赖的数据发生变化，Vue 会自动检测到并重新计算计算属性。例如，如果 `this.author.books` 改变，依赖于它的 `this.publishedBooksMessage` 也会更新 [3]。\n3. 在 Vue 3.4 及更高版本中，计算属性仅在计算值较前一个值发生更改时才会触发副作用。这意味着如果计算属性的值没有变化，即使依赖的数据发生变化，计算属性也不会重新计算 [4]。\n4. 如果计算属性在每次计算时都创建一个新对象，即使对象的内容没有变化，Vue 也无法知道新旧值相同，因此会重新计算。为了优化性能，可以通过手动比较新旧值来避免不必要的重新计算 [5]。\n\n综上所述，计算属性会在以下情况下重新计算：\n- 依赖的响应式数据发生变化。\n- 计算属性的值与前一个值不同。\n- 在 Vue 3.4 及更高版本中，只有在计算值发生变化时才会重新计算。",
+    "source": "vue-guide/essentials/computed.md",
+    "title_path": "计算属性 > 基础示例",
+    "chunk_text": "标题：计算属性 > 基础示例\n\n在模板中使用计算属性的方式和一般的属性并无二致。Vue 会检测到 `this.publishedBooksMessage` 依赖于 `this.author.books`，所以当 `this.author.books` 改变时，任何依赖于 `this.publishedBooksMessage` 的绑定都将同时更新。\n\n也可参考：[为计算属性标记类型](/guide/typescript/options-api#typing-computed-properties) <sup class=\"vt-badge ts\" />\n\n</div>\n\n<div class=\"composition-api\">\n\n```vue\n<script setup>\nimport { reactive, computed } from 'vue'\n\nconst author = reactive({\n  name: 'John Doe',\n  books: [\n    'Vue 2 - Advanced Guide',\n    'Vue 3 - Basic Guide',\n    'Vue 4 - The Mystery'\n  ]\n})\n\n// 一个计算属性 ref\nconst publishedBooksMessage = computed(() => {\n  return author.books.length > 0 ? 'Yes' : 'No'\n})\n</script>\n\n<template>\n  <p>Has published books:</p>\n  <span>{{ publishedBooksMessage }}</span>\n</template>\n```\n\n在演练场中尝试一下",
+    "judge_supported": true,
+    "judge_reason": "依赖数据变化"
+  },
+  {
+    "id": "m01",
+    "idx": 4,
+    "question": "那它什么时候会重新计算？",
+    "answer": "1. 当计算属性所依赖的数据发生变化时，计算属性会重新计算。例如，如果计算属性依赖于一个响应式引用（如 `ref`）或响应式对象（如 `reactive`），当这些响应式数据的变化时，计算属性会自动重新计算 [1]。\n2. 在模板中使用计算属性时，如果依赖的数据发生变化，Vue 会自动检测到并重新计算计算属性。例如，如果 `this.author.books` 改变，依赖于它的 `this.publishedBooksMessage` 也会更新 [3]。\n3. 在 Vue 3.4 及更高版本中，计算属性仅在计算值较前一个值发生更改时才会触发副作用。这意味着如果计算属性的值没有变化，即使依赖的数据发生变化，计算属性也不会重新计算 [4]。\n4. 如果计算属性在每次计算时都创建一个新对象，即使对象的内容没有变化，Vue 也无法知道新旧值相同，因此会重新计算。为了优化性能，可以通过手动比较新旧值来避免不必要的重新计算 [5]。\n\n综上所述，计算属性会在以下情况下重新计算：\n- 依赖的响应式数据发生变化。\n- 计算属性的值与前一个值不同。\n- 在 Vue 3.4 及更高版本中，只有在计算值发生变化时才会重新计算。",
+    "source": "vue-guide/best-practices/performance.md",
+    "title_path": "性能优化 > 更新优化 > 计算属性稳定性",
+    "chunk_text": "标题：性能优化 > 更新优化 > 计算属性稳定性\n\n在 Vue 3.4 及更高版本中，计算属性仅在其计算值较前一个值发生更改时才会触发副作用。例如，以下 `isEven` 计算属性仅在返回值从 `true` 更改为 `false` 时才会触发副作用，反之亦然：\n\n```js\nconst count = ref(0)\nconst isEven = computed(() => count.value % 2 === 0)\n\nwatchEffect(() => console.log(isEven.value)) // true\n\n// 这将不会触发新的输出，因为计算属性的值依然为 `true`\ncount.value = 2\ncount.value = 4\n```\n\n这减少了非必要副作用的触发。但不幸的是，如果计算属性在每次计算时都创建一个新对象，则不起作用：\n\n```js\nconst computedObj = computed(() => {\n  return {\n    isEven: count.value % 2 === 0\n  }\n})\n```\n\n由于每次都会创建一个新对象，因此从技术上讲，新旧值始终不同。即使 `isEven` 属性保持不变，Vue 也无法知道，除非它对旧值和新值进行深度比较。这种比较可能代价高昂，并不值得。\n\n相反，我们可以通过手动比较新旧值来优化。如果我们知道没有变化，则有条件地返回旧值：",
+    "judge_supported": true,
+    "judge_reason": "资料提供关键信息"
+  },
+  {
+    "id": "m01",
+    "idx": 5,
+    "question": "那它什么时候会重新计算？",
+    "answer": "1. 当计算属性所依赖的数据发生变化时，计算属性会重新计算。例如，如果计算属性依赖于一个响应式引用（如 `ref`）或响应式对象（如 `reactive`），当这些响应式数据的变化时，计算属性会自动重新计算 [1]。\n2. 在模板中使用计算属性时，如果依赖的数据发生变化，Vue 会自动检测到并重新计算计算属性。例如，如果 `this.author.books` 改变，依赖于它的 `this.publishedBooksMessage` 也会更新 [3]。\n3. 在 Vue 3.4 及更高版本中，计算属性仅在计算值较前一个值发生更改时才会触发副作用。这意味着如果计算属性的值没有变化，即使依赖的数据发生变化，计算属性也不会重新计算 [4]。\n4. 如果计算属性在每次计算时都创建一个新对象，即使对象的内容没有变化，Vue 也无法知道新旧值相同，因此会重新计算。为了优化性能，可以通过手动比较新旧值来避免不必要的重新计算 [5]。\n\n综上所述，计算属性会在以下情况下重新计算：\n- 依赖的响应式数据发生变化。\n- 计算属性的值与前一个值不同。\n- 在 Vue 3.4 及更高版本中，只有在计算值发生变化时才会重新计算。",
+    "source": "vue-guide/best-practices/performance.md",
+    "title_path": "性能优化 > 更新优化 > 计算属性稳定性",
+    "chunk_text": "标题：性能优化 > 更新优化 > 计算属性稳定性\n\n```js\nconst computedObj = computed((oldValue) => {\n  const newValue = {\n    isEven: count.value % 2 === 0\n  }\n  if (oldValue && oldValue.isEven === newValue.isEven) {\n    return oldValue\n  }\n  return newValue\n})\n```\n\n演练场示例\n\n值得注意的是，你应该始终在比较和返回旧值之前执行完整计算，以便在每次运行时都可以收集到相同的依赖项。",
+    "judge_supported": true,
+    "judge_reason": "资料提供计算属性稳定性优化方法"
+  },
+  {
+    "id": "m02",
+    "idx": 1,
+    "question": "deep 选项是做什么用的？",
+    "answer": "1. `deep` 选项用于侦听器（watcher），它允许侦听对象内部属性的变化，即使这些属性被嵌套在多层对象中 [1]。\n2. 当设置为 `true` 时，Vue 会递归地遍历被侦听对象的所有属性，以便侦测到对象内部属性的变化 [1]。\n3. 在 Vue 3.5+ 中，`deep` 选项还可以是一个数字，表示最大遍历深度，即 Vue 应该遍历对象嵌套属性的级数 [1]。\n4. 使用深层侦听时，需要谨慎，因为它在大型数据结构上可能会造成较大的性能开销 [1]。",
+    "source": "vue-guide/essentials/watchers.md",
+    "title_path": "侦听器 > 深层侦听器",
+    "chunk_text": "标题：侦听器 > 深层侦听器\n\n```js\nwatch(\n  () => state.someObject,\n  (newValue, oldValue) => {\n    // 注意：`newValue` 此处和 `oldValue` 是相等的\n    // *除非* state.someObject 被整个替换了\n  },\n  { deep: true }\n)\n```\n\n</div>\n\n在 Vue 3.5+ 中，`deep` 选项还可以是一个数字，表示最大遍历深度——即 Vue 应该遍历对象嵌套属性的级数。\n\n:::warning 谨慎使用\n深度侦听需要遍历被侦听对象中的所有嵌套的属性，当用于大型数据结构时，开销很大。因此请只在必要时才使用它，并且要留意性能。\n:::",
+    "judge_supported": true,
+    "judge_reason": "资料提供关键信息"
+  },
+  {
+    "id": "m03",
+    "idx": 1,
+    "question": "那复选框组要怎么绑定？",
+    "answer": "1. 复选框组可以通过将多个复选框绑定到同一个数组或集合的值来实现。在 Vue 中，你可以使用 `v-model` 指令来绑定复选框组与一个数组。\n\n2. 在使用 `v-model` 绑定复选框组时，每个复选框的值应该与数组中的一个元素相对应。当复选框被选中时，对应的值会被添加到数组中；当复选框未被选中时，对应的值会被从数组中移除。\n\n3. 例如，如果你有三个复选框，它们的值分别是 \"Apple\"、\"Banana\" 和 \"Cherry\"，你可以这样绑定：\n\n   ```vue\n   <div>\n     <input type=\"checkbox\" v-model=\"checkedNames\" value=\"Apple\" />\n     <label for=\"apple\">{{ checkedNames.includes('Apple') ? 'Apple' : '' }}</label>\n     <input type=\"checkbox\" v-model=\"checkedNames\" value=\"Banana\" />\n     <label for=\"banana\">{{ checkedNames.includes('Banana') ? 'Banana' : '' }}</label>\n     <input type=\"checkbox\" v-model=\"checkedNames\" value=\"Cherry\" />\n     <label for=\"cherry\">{{ checkedNames.includes('Cherry') ? 'Cherry' : '' }}</label>\n   </div>\n   ```\n\n   在这个例子中，`checkedNames` 数组将始终包含所有当前被选中的复选框的值 [1]。\n\n4. 在组件的 JavaScript 代码部分，你可以使用 `ref` 或 `data` 函数来初始化这个数组：\n\n   使用 Composition API 的 `ref`：\n   ```javascript\n   const checkedNames = ref([])\n   ```\n\n   使用 Options API 的 `data`：\n   ```javascript\n   data() {\n     return {\n       checkedNames: []\n     }\n   }\n   ```\n\n5. 这样，当用户选中或取消选中复选框时，`checkedNames` 数组会自动更新，反映当前选中的复选框值 [2]。",
+    "source": "vue-guide/essentials/forms.md",
+    "title_path": "表单输入绑定 > 基本用法 > 复选框",
+    "chunk_text": "标题：表单输入绑定 > 基本用法 > 复选框\n\n在这个例子中，`checkedNames` 数组将始终包含所有当前被选中的框的值。\n\n<div class=\"composition-api\">\n\n在演练场中尝试一下\n\n</div>\n<div class=\"options-api\">\n\n在演练场中尝试一下\n\n</div>",
+    "judge_supported": true,
+    "judge_reason": "资料提供关键信息"
+  },
+  {
+    "id": "m03",
+    "idx": 2,
+    "question": "那复选框组要怎么绑定？",
+    "answer": "1. 复选框组可以通过将多个复选框绑定到同一个数组或集合的值来实现。在 Vue 中，你可以使用 `v-model` 指令来绑定复选框组与一个数组。\n\n2. 在使用 `v-model` 绑定复选框组时，每个复选框的值应该与数组中的一个元素相对应。当复选框被选中时，对应的值会被添加到数组中；当复选框未被选中时，对应的值会被从数组中移除。\n\n3. 例如，如果你有三个复选框，它们的值分别是 \"Apple\"、\"Banana\" 和 \"Cherry\"，你可以这样绑定：\n\n   ```vue\n   <div>\n     <input type=\"checkbox\" v-model=\"checkedNames\" value=\"Apple\" />\n     <label for=\"apple\">{{ checkedNames.includes('Apple') ? 'Apple' : '' }}</label>\n     <input type=\"checkbox\" v-model=\"checkedNames\" value=\"Banana\" />\n     <label for=\"banana\">{{ checkedNames.includes('Banana') ? 'Banana' : '' }}</label>\n     <input type=\"checkbox\" v-model=\"checkedNames\" value=\"Cherry\" />\n     <label for=\"cherry\">{{ checkedNames.includes('Cherry') ? 'Cherry' : '' }}</label>\n   </div>\n   ```\n\n   在这个例子中，`checkedNames` 数组将始终包含所有当前被选中的复选框的值 [1]。\n\n4. 在组件的 JavaScript 代码部分，你可以使用 `ref` 或 `data` 函数来初始化这个数组：\n\n   使用 Composition API 的 `ref`：\n   ```javascript\n   const checkedNames = ref([])\n   ```\n\n   使用 Options API 的 `data`：\n   ```javascript\n   data() {\n     return {\n       checkedNames: []\n     }\n   }\n   ```\n\n5. 这样，当用户选中或取消选中复选框时，`checkedNames` 数组会自动更新，反映当前选中的复选框值 [2]。",
+    "source": "vue-guide/essentials/forms.md",
+    "title_path": "表单输入绑定 > 基本用法 > 复选框",
+    "chunk_text": "标题：表单输入绑定 > 基本用法 > 复选框\n\n单一的复选框，绑定布尔类型值：\n\n```vue-html\n<input type=\"checkbox\" id=\"checkbox\" v-model=\"checked\" />\n<label for=\"checkbox\">{{ checked }}</label>\n```\n\n<div class=\"demo\">\n  <input type=\"checkbox\" id=\"checkbox-demo\" v-model=\"checked\" />\n  <label for=\"checkbox-demo\">{{ checked }}</label>\n</div>\n\n<div class=\"composition-api\">\n\n在演练场中尝试一下\n\n</div>\n<div class=\"options-api\">\n\n在演练场中尝试一下\n\n</div>\n\n我们也可以将多个复选框绑定到同一个数组或[集合](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)的值：\n\n<div class=\"composition-api\">\n\n```js\nconst checkedNames = ref([])\n```\n\n</div>\n<div class=\"options-api\">\n\n```js\nexport default {\n  data() {\n    return {\n      checkedNames: []\n    }\n  }\n}\n```\n\n</div>",
+    "judge_supported": true,
+    "judge_reason": "资料提供复选框绑定到数组的方法"
+  },
+  {
+    "id": "m04",
+    "idx": 2,
+    "question": "那什么时候应该用后者？",
+    "answer": "1. 使用 `v-show` 的情况：\n   - 当需要频繁切换元素的显示与隐藏时，因为 `v-show` 只切换元素的 CSS `display` 属性，不会进行 DOM 的增删操作，所以性能较好 [2]。\n   - 当元素初始条件为不可见时，使用 `v-show` 可以避免不必要的初始渲染开销 [2]。\n\n2. 使用 `v-if` 的情况：\n   - 当条件在运行时很少改变，或者条件区块内的事件监听器和子组件需要被销毁与重建时，使用 `v-if` 更合适 [2]。\n   - 当需要根据条件渲染或销毁大量元素时，`v-if` 可以避免不必要的 DOM 操作，提高性能 [2]。\n\n总结：\n- 如果频繁切换元素的显示与隐藏，且不需要销毁和重建子组件，应使用 `v-show`。\n- 如果条件很少改变，或者需要根据条件销毁和重建子组件，应使用 `v-if`。",
+    "source": "vue-guide/essentials/conditional.md",
+    "title_path": "条件渲染 > `v-if` vs. `v-show`",
+    "chunk_text": "标题：条件渲染 > `v-if` vs. `v-show`\n\n`v-if` 是“真实的”按条件渲染，因为它确保了在切换时，条件区块内的事件监听器和子组件都会被销毁与重建。\n\n`v-if` 也是**惰性**的：如果在初次渲染时条件值为 false，则不会做任何事。条件区块只有当条件首次变为 true 时才被渲染。\n\n相比之下，`v-show` 简单许多，元素无论初始条件如何，始终会被渲染，只有 CSS `display` 属性会被切换。\n\n总的来说，`v-if` 有更高的切换开销，而 `v-show` 有更高的初始渲染开销。因此，如果需要频繁切换，则使用 `v-show` 较好；如果在运行时绑定条件很少改变，则 `v-if` 会更合适。",
+    "judge_supported": true,
+    "judge_reason": "资料提供关键信息"
+  },
+  {
+    "id": "m05",
+    "idx": 3,
+    "question": "那 created 里能拿到 DOM 吗？",
+    "answer": "在 Vue 中，`created` 钩子函数是在组件实例被创建之后、挂载之前调用的，因此在这个阶段是无法直接访问 DOM 的。`created` 钩子主要用于设置组件的初始状态，而不是直接操作 DOM。\n\n- **类型**\n\n  ```js\n  const myDirective = {\n    // 在绑定元素的 attribute 前\n    // 或事件监听器应用前调用\n    created(el, binding, vnode) {\n      // 下面会介绍各个参数的细节\n    },\n    // ...\n  }\n  ```\n\n- **详细信息**\n\n  在 `created` 钩子中，`el` 参数代表指令绑定到的元素，但此时该元素还未被插入到 DOM 中，因此无法直接访问 DOM。\n\n[3] 来源：vue-guide/reusability/custom-directives.md｜章节：自定义指令 > 指令钩子\n\n所以，`created` 钩子中不能拿到 DOM。",
+    "source": "vue-guide/reusability/custom-directives.md",
+    "title_path": "自定义指令 > 指令钩子",
+    "chunk_text": "标题：自定义指令 > 指令钩子\n\n一个指令的定义对象可以提供几种钩子函数 (都是可选的)：\n\n```js\nconst myDirective = {\n  // 在绑定元素的 attribute 前\n  // 或事件监听器应用前调用\n  created(el, binding, vnode) {\n    // 下面会介绍各个参数的细节\n  },\n  // 在元素被插入到 DOM 前调用\n  beforeMount(el, binding, vnode) {},\n  // 在绑定元素的父组件\n  // 及他自己的所有子节点都挂载完成后调用\n  mounted(el, binding, vnode) {},\n  // 绑定元素的父组件更新前调用\n  beforeUpdate(el, binding, vnode, prevVnode) {},\n  // 在绑定元素的父组件\n  // 及他自己的所有子节点都更新后调用\n  updated(el, binding, vnode, prevVnode) {},\n  // 绑定元素的父组件卸载前调用\n  beforeUnmount(el, binding, vnode) {},\n  // 绑定元素的父组件卸载后调用\n  unmounted(el, binding, vnode) {}\n}\n```",
+    "judge_supported": true,
+    "judge_reason": "资料明确指出 created 钩子元素未插入 DOM"
+  },
+  {
+    "id": "m06",
+    "idx": 1,
+    "question": "子组件要怎么声明这些数据？",
+    "answer": "1. 子组件可以通过 `provide` 选项来提供数据，使得后代组件可以访问这些数据 [2]。\n2. 在子组件中，可以使用 `data` 函数返回一个对象，这个对象中的属性将被转换为响应式数据 [4]。\n3. 如果子组件需要将数据传递给父组件的插槽，可以通过在插槽定义时传递 attributes 来实现 [1]。\n4. 在使用 `<script setup>` 的单文件组件中，可以使用 `defineProps()` 宏来声明 props [5]。\n5. 如果没有使用 `<script setup>`，则可以通过 `props` 选项来声明 props [5]。\n\n总结来说，子组件可以通过以下方式声明数据：\n- 使用 `provide` 选项提供数据。\n- 在 `data` 函数中返回一个对象来声明响应式数据。\n- 通过插槽的 attributes 传递数据到父组件。\n- 使用 `defineProps()` 或 `props` 选项声明 props。",
+    "source": "vue-guide/components/slots.md",
+    "title_path": "插槽 Slots > 作用域插槽",
+    "chunk_text": "标题：插槽 Slots > 作用域插槽\n\n在上面的[渲染作用域](#render-scope)中我们讨论到，插槽的内容无法访问到子组件的状态。\n\n然而在某些场景下插槽的内容可能想要同时使用父组件域内和子组件域内的数据。要做到这一点，我们需要一种方法来让子组件在渲染时将一部分数据提供给插槽。\n\n事实上，我们确实可以这样做——可以像向组件传递 props 一样，向一个插槽的出口上传递 attributes。父级模板通过 `v-slot` 接收插槽 props，而子级模板在渲染时将 props 传递给插槽出口：\n\n```vue-html\n<!-- 父级模板 (用法) -->\n<ChildComponent v-slot=\"receivedProps\">\n  {{ receivedProps.text }} {{ receivedProps.count }}\n</ChildComponent>\n```\n\n```vue-html\n<!-- 子级模板 (插槽定义) -->\n<!-- 传入 props 渲染！ -->\n<slot\n  text=\"hello\"\n  :count=\"1\"\n/>\n```\n\n使用单个默认插槽和使用具名插槽时，接收插槽 props 的方式略有不同。上面的示例通过在 `ChildComponent` 标签上直接使用 `v-slot`，用单个默认插槽接收 props。\n\n![展示作用域插槽的图示：子组件将数据传回父级提供的插槽内容](./images/scoped-slots.svg)\n\n<!-- https://www.figma.com/file/QRneoj8eIdL1kw3WQaaEyc/scoped-slot -->\n\n<div class=\"composition-api\">\n\n在演练场中尝试一下\n\n</div>\n<div class=\"options-api\">\n\n在演练场中尝试一下",
+    "judge_supported": true,
+    "judge_reason": "提供插槽属性传递数据"
+  },
+  {
+    "id": "m06",
+    "idx": 2,
+    "question": "子组件要怎么声明这些数据？",
+    "answer": "1. 子组件可以通过 `provide` 选项来提供数据，使得后代组件可以访问这些数据 [2]。\n2. 在子组件中，可以使用 `data` 函数返回一个对象，这个对象中的属性将被转换为响应式数据 [4]。\n3. 如果子组件需要将数据传递给父组件的插槽，可以通过在插槽定义时传递 attributes 来实现 [1]。\n4. 在使用 `<script setup>` 的单文件组件中，可以使用 `defineProps()` 宏来声明 props [5]。\n5. 如果没有使用 `<script setup>`，则可以通过 `props` 选项来声明 props [5]。\n\n总结来说，子组件可以通过以下方式声明数据：\n- 使用 `provide` 选项提供数据。\n- 在 `data` 函数中返回一个对象来声明响应式数据。\n- 通过插槽的 attributes 传递数据到父组件。\n- 使用 `defineProps()` 或 `props` 选项声明 props。",
+    "source": "vue-guide/components/provide-inject.md",
+    "title_path": "依赖注入 > Provide (提供)",
+    "chunk_text": "标题：依赖注入 > Provide (提供)\n\n要为组件后代提供数据，需要使用到 [`provide`](/api/options-composition#provide) 选项：\n\n```js\nexport default {\n  provide: {\n    message: 'hello!'\n  }\n}\n```\n\n对于 `provide` 对象上的每一个属性，后代组件会用其 key 为注入名查找期望注入的值，属性的值就是要提供的数据。\n\n如果我们需要提供依赖当前组件实例的状态 (比如那些由 `data()` 定义的数据属性)，那么可以以函数形式使用 `provide`：\n\n```js{7-12}\nexport default {\n  data() {\n    return {\n      message: 'hello!'\n    }\n  },\n  provide() {\n    // 使用函数的形式，可以访问到 `this`\n    return {\n      message: this.message\n    }\n  }\n}\n```\n\n然而，请注意这**不会**使注入保持响应性。我们会在后续小节中讨论如何[让注入转变为响应式](#working-with-reactivity)。\n\n</div>",
+    "judge_supported": true,
+    "judge_reason": "资料提供 provide 选项的详细说明"
+  },
+  {
+    "id": "m06",
+    "idx": 4,
+    "question": "子组件要怎么声明这些数据？",
+    "answer": "1. 子组件可以通过 `provide` 选项来提供数据，使得后代组件可以访问这些数据 [2]。\n2. 在子组件中，可以使用 `data` 函数返回一个对象，这个对象中的属性将被转换为响应式数据 [4]。\n3. 如果子组件需要将数据传递给父组件的插槽，可以通过在插槽定义时传递 attributes 来实现 [1]。\n4. 在使用 `<script setup>` 的单文件组件中，可以使用 `defineProps()` 宏来声明 props [5]。\n5. 如果没有使用 `<script setup>`，则可以通过 `props` 选项来声明 props [5]。\n\n总结来说，子组件可以通过以下方式声明数据：\n- 使用 `provide` 选项提供数据。\n- 在 `data` 函数中返回一个对象来声明响应式数据。\n- 通过插槽的 attributes 传递数据到父组件。\n- 使用 `defineProps()` 或 `props` 选项声明 props。",
+    "source": "vue-api/options-state.md",
+    "title_path": "状态选项 > data",
+    "chunk_text": "标题：状态选项 > data\n\n用于声明组件初始响应式状态的函数。\n\n- **类型**\n\n```ts\n  interface ComponentOptions {\n    data?(\n      this: ComponentPublicInstance,\n      vm: ComponentPublicInstance\n    ): object\n  }\n  ```\n\n- **详细信息**\n\n  该函数应当返回一个普通 JavaScript 对象，Vue 会将它转换为响应式对象。实例创建后，可以通过 `this.$data` 访问该响应式对象。组件实例也代理了该数据对象上所有的属性，因此 `this.a` 等价于 `this.$data.a`。\n\n  所有会用到的顶层数据属性都应该提前在这个对象中声明。虽然理论上可以向 `this.$data` 添加新属性，但并不推荐这么做。如果一个属性的值在一开始还获取不到，应当先用 `undefined` 或是 `null` 值来占位，让 Vue 知道这个属性是存在的。\n\n  以 `_` 或 `$` 开头的属性将**不会**被组件实例代理，因为它们可能和 Vue 的内置属性、API 方法冲突。你必须以 `this.$data._property` 的方式访问它们。\n\n  **不**推荐返回一个可能改变自身状态的对象，如浏览器 API 原生对象或是带原型的类实例等。理想情况下，返回的对象应是一个纯粹代表组件状态的普通对象。\n\n- **示例**",
+    "judge_supported": true,
+    "judge_reason": "资料提供data函数定义和用途"
+  },
+  {
+    "id": "m06",
+    "idx": 5,
+    "question": "子组件要怎么声明这些数据？",
+    "answer": "1. 子组件可以通过 `provide` 选项来提供数据，使得后代组件可以访问这些数据 [2]。\n2. 在子组件中，可以使用 `data` 函数返回一个对象，这个对象中的属性将被转换为响应式数据 [4]。\n3. 如果子组件需要将数据传递给父组件的插槽，可以通过在插槽定义时传递 attributes 来实现 [1]。\n4. 在使用 `<script setup>` 的单文件组件中，可以使用 `defineProps()` 宏来声明 props [5]。\n5. 如果没有使用 `<script setup>`，则可以通过 `props` 选项来声明 props [5]。\n\n总结来说，子组件可以通过以下方式声明数据：\n- 使用 `provide` 选项提供数据。\n- 在 `data` 函数中返回一个对象来声明响应式数据。\n- 通过插槽的 attributes 传递数据到父组件。\n- 使用 `defineProps()` 或 `props` 选项声明 props。",
+    "source": "vue-guide/components/props.md",
+    "title_path": "Props > Props 声明",
+    "chunk_text": "标题：Props > Props 声明\n\n一个组件需要显式声明它所接受的 props，这样 Vue 才能知道外部传入的哪些是 props，哪些是透传 attribute (关于透传 attribute，我们会在[专门的章节](/guide/components/attrs)中讨论)。\n\n<div class=\"composition-api\">\n\n在使用 `<script setup>` 的单文件组件中，props 可以使用 `defineProps()` 宏来声明：\n\n```vue\n<script setup>\nconst props = defineProps(['foo'])\n\nconsole.log(props.foo)\n</script>\n```\n\n在没有使用 `<script setup>` 的组件中，props 可以使用 [`props`](/api/options-state#props) 选项来声明：\n\n```js\nexport default {\n  props: ['foo'],\n  setup(props) {\n    // setup() 接收 props 作为第一个参数\n    console.log(props.foo)\n  }\n}\n```\n\n注意传递给 `defineProps()` 的参数和提供给 `props` 选项的值是相同的，两种声明方式背后其实使用的都是 props 选项。\n\n</div>\n\n<div class=\"options-api\">\n\nprops 需要使用 [`props`](/api/options-state#props) 选项来定义：",
+    "judge_supported": true,
+    "judge_reason": "资料明确说明如何声明props"
+  },
+  {
+    "id": "m07",
+    "idx": 2,
+    "question": "getter 和 setter 分别在什么时候触发？",
+    "answer": "1. Getter 触发时机：getter 在访问一个响应式对象的属性时触发。例如，在 Vue 中，当计算属性需要根据响应式数据计算新值时，会触发对应属性的 getter [2]。\n\n2. Setter 触发时机：setter 在修改一个响应式对象的属性值时触发。例如，在 Vue 中，当通过计算属性设置新值时，如果计算属性定义了 setter，则 setter 会被调用 [2]。同样，在组件中使用 v-model 时，当输入框的值发生变化时，setter 会被触发 [5]。",
+    "source": "vue-guide/essentials/computed.md",
+    "title_path": "计算属性 > 可写计算属性",
+    "chunk_text": "标题：计算属性 > 可写计算属性\n\n计算属性默认是只读的。当你尝试修改一个计算属性时，你会收到一个运行时警告。只在某些特殊场景中你可能才需要用到“可写”的属性，你可以通过同时提供 getter 和 setter 来创建：\n\n<div class=\"options-api\">\n\n```js\nexport default {\n  data() {\n    return {\n      firstName: 'John',\n      lastName: 'Doe'\n    }\n  },\n  computed: {\n    fullName: {\n      // getter\n      get() {\n        return this.firstName + ' ' + this.lastName\n      },\n      // setter\n      set(newValue) {\n        // 注意：我们这里使用的是解构赋值语法\n        [this.firstName, this.lastName] = newValue.split(' ')\n      }\n    }\n  }\n}\n```\n\n现在当你再运行 `this.fullName = 'John Doe'` 时，setter 会被调用而 `this.firstName` 和 `this.lastName` 会随之更新。\n\n</div>\n\n<div class=\"composition-api\">",
+    "judge_supported": true,
+    "judge_reason": "资料提供了getter和setter的定义和用法"
+  },
+  {
+    "id": "m07",
+    "idx": 5,
+    "question": "getter 和 setter 分别在什么时候触发？",
+    "answer": "1. Getter 触发时机：getter 在访问一个响应式对象的属性时触发。例如，在 Vue 中，当计算属性需要根据响应式数据计算新值时，会触发对应属性的 getter [2]。\n\n2. Setter 触发时机：setter 在修改一个响应式对象的属性值时触发。例如，在 Vue 中，当通过计算属性设置新值时，如果计算属性定义了 setter，则 setter 会被调用 [2]。同样，在组件中使用 v-model 时，当输入框的值发生变化时，setter 会被触发 [5]。",
+    "source": "vue-guide/components/v-model.md",
+    "title_path": "组件 v-model > 基本用法 > 底层机制",
+    "chunk_text": "标题：组件 v-model > 基本用法 > 底层机制\n\n另一种在组件内实现 `v-model` 的方式是使用一个可写的，同时具有 getter 和 setter 的 `computed` 属性。`get` 方法需返回 `modelValue` prop，而 `set` 方法需触发相应的事件：\n\n```vue [CustomInput.vue]\n<script>\nexport default {\n  props: ['modelValue'],\n  emits: ['update:modelValue'],\n  computed: {\n    value: {\n      get() {\n        return this.modelValue\n      },\n      set(value) {\n        this.$emit('update:modelValue', value)\n      }\n    }\n  }\n}\n</script>\n\n<template>\n  <input v-model=\"value\" />\n</template>\n```\n\n</div>",
+    "judge_supported": true,
+    "judge_reason": "资料描述了setter触发机制"
+  },
+  {
+    "id": "m08",
+    "idx": 1,
+    "question": "那 .number 修饰符有什么作用？",
+    "answer": "`.number` 修饰符的作用是让用户输入的值自动转换为数字。在 `v-model` 绑定中，使用 `.number` 修饰符可以确保输入框中的值被解析为数字类型。如果输入的值无法被 `parseFloat()` 函数处理，那么将返回原始值。例如，当输入为空时（如用户清空输入字段后），会返回一个空字符串。这种行为与 DOM 属性 `valueAsNumber` 的行为有所不同 [1]。\n\n此外，当输入框的 `type` 属性为 `number` 时，`.number` 修饰符会自动启用 [1]。\n\n总结如下：\n- 将用户输入的值自动转换为数字。\n- 如果输入的值无法转换为数字，则返回原始值。\n- 在 `type=\"number\"` 的输入框中自动启用。\n[1] 来源：vue-guide/essentials/forms.md｜章节：表单输入绑定 > 修饰符 > `.number`",
+    "source": "vue-guide/essentials/forms.md",
+    "title_path": "表单输入绑定 > 修饰符 > `.number`",
+    "chunk_text": "标题：表单输入绑定 > 修饰符 > `.number`\n\n如果你想让用户输入自动转换为数字，你可以在 `v-model` 后添加 `.number` 修饰符来管理输入：\n\n```vue-html\n<input v-model.number=\"age\" />\n```\n\n如果该值无法被 `parseFloat()` 处理，那么将返回原始值。特别是当输入为空时 (例如用户清空输入字段之后)，会返回一个空字符串。这种行为与 [DOM 属性 valueAsNumber](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLInputElement#valueasnumber) 有所不同。\n\n`number` 修饰符会在输入框有 `type=\"number\"` 时自动启用。",
+    "judge_supported": true,
+    "judge_reason": "资料提供关键信息"
+  }
+]
