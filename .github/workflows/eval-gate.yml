@@ -55,7 +55,7 @@ jobs:
           python main.py index > index.log 2>&1
           rc=$?
           if [ $rc -ne 0 ]; then
-            echo "::error::index failed: $(tail -n 3 index.log | tr '\n' ' ')"
+            echo "::error::index failed: $(grep -iE 'error|cause|ssl|connect|timeout|refused' index.log | tail -n 6 | tr '\n' ' ')"
             exit $rc
           fi
         env:
