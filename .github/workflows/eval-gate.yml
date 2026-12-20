@@ -39,16 +39,25 @@ jobs:
       - name: Check provider reachability
         id: net
         run: |
-          if curl -sS -o /dev/null --max-time 10 --retry 1 "$EMBEDDING_BASE_URL"; then
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          else
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 --retry 1 "$EMBEDDING_BASE_URL" 2>/dev/null) || code=conn_error
+          echo "::notice::provider reachability: http_code=${code}"
+          if [ "$code" = "conn_error" ] || [ "$code" = "000" ]; then
             echo "ok=false" >> "$GITHUB_OUTPUT"
             echo "::notice::GitHub 托管 runner 连不上 ${EMBEDDING_BASE_URL}，跳过需要线上 embedding 的检索门禁；请在能访问该地址的网络里跑 python scripts/ci_gate.py"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
       - run: python main.py ingest
       - name: Build index
         if: steps.net.outputs.ok == 'true'
-        run: python main.py index
+        run: |
+          set +e
+          python main.py index > index.log 2>&1
+          rc=$?
+          if [ $rc -ne 0 ]; then
+            echo "::error::index failed: $(tail -n 3 index.log | tr '\n' ' ')"
+            exit $rc
+          fi
         env:
           EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
       - name: Retrieval gate
