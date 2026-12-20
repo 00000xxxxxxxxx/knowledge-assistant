@@ -34,7 +34,16 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python main.py ingest
       - name: Build index
-        run: python main.py index
+        run: |
+          if [ -n "$EMBEDDING_API_KEY" ]; then key_state=set; else key_state=empty; fi
+          echo "::notice::env check: key=$key_state base=$EMBEDDING_BASE_URL model=$EMBEDDING_MODEL"
+          set +e
+          python main.py index > index.log 2>&1
+          rc=$?
+          if [ $rc -ne 0 ]; then
+            echo "::error::index failed: $(tail -n 2 index.log | tr '\n' ' ')"
+            exit $rc
+          fi
         env:
           EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
           # 非密钥的供应商配置：默认智谱（与本地 .env 一致），可用仓库 Variables 覆盖
