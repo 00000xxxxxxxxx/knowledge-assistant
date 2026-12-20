@@ -37,10 +37,15 @@ jobs:
         run: python main.py index
         env:
           EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
+          # 非密钥的供应商配置：默认智谱（与本地 .env 一致），可用仓库 Variables 覆盖
+          EMBEDDING_BASE_URL: ${{ vars.EMBEDDING_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4' }}
+          EMBEDDING_MODEL: ${{ vars.EMBEDDING_MODEL || 'embedding-3' }}
       - name: Retrieval gate
         run: python scripts/ci_gate.py
         env:
           EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
+          EMBEDDING_BASE_URL: ${{ vars.EMBEDDING_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4' }}
+          EMBEDDING_MODEL: ${{ vars.EMBEDDING_MODEL || 'embedding-3' }}
 
   end-to-end:
     # nightly：生成 + 引用判定都调模型，指标波动更大，容差也放宽到 3 个点
@@ -58,11 +63,17 @@ jobs:
         run: python main.py index
         env:
           EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
+          EMBEDDING_BASE_URL: ${{ vars.EMBEDDING_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4' }}
+          EMBEDDING_MODEL: ${{ vars.EMBEDDING_MODEL || 'embedding-3' }}
       - name: Run evaluation
         run: python main.py eval
         env:
           EMBEDDING_API_KEY: ${{ secrets.EMBEDDING_API_KEY }}
+          EMBEDDING_BASE_URL: ${{ vars.EMBEDDING_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4' }}
+          EMBEDDING_MODEL: ${{ vars.EMBEDDING_MODEL || 'embedding-3' }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'glm-4-flash' }}
       - name: End-to-end gate
         run: python scripts/ci_gate.py --report eval_report.md
       - uses: actions/upload-artifact@v4
