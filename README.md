@@ -385,7 +385,9 @@ q76 的根因是 RRF 对"只有单路命中"的片段只给一票，切分优化
 
 - PR / push：先跑 `python -m pytest -q`（纯逻辑单测，不需要密钥），再依次跑 `ingest` → `index` → 检索门禁，只调 embedding、几分钟出结果，专门卡「切分改坏、召回掉了」这类回归；
 - nightly（每天 UTC 18:00）：跑 `main.py eval` 后再执行 `ci_gate.py --report eval_report.md`，卡引用支撑率、可追溯率、拒答正确率、误答率，并把报告作为 artifact 上传；
-- 需要的仓库 Secrets：`EMBEDDING_API_KEY`（retrieval / nightly 两个 job）、`LLM_API_KEY`（仅 nightly）。
+- 需要的仓库 Secrets：`EMBEDDING_API_KEY`（retrieval / nightly 两个 job）、`LLM_API_KEY`（仅 nightly）；值只粘贴 key 本身，不要带空格/换行/引号，workflow 里会先做格式校验并给出明确报错。
+- 非密钥的供应商配置（`EMBEDDING_BASE_URL` / `EMBEDDING_MODEL` / `LLM_BASE_URL` / `LLM_MODEL`）已在 workflow 里写好智谱默认值，可用仓库 Variables 覆盖；点开跑前会先探测接口可达性，托管 runner 连不上时跳过并打 notice 说明原因。
+- 实测：GitHub Actions 上 `unit-tests` 与 `retrieval`（ingest → build index → 检索门禁）均通过，run [50628656015](https://github.com/00000xxxxxxxxx/knowledge-assistant/actions/runs/50628656015)。
 
 为什么分两档而不是全放 PR：生成侧指标每轮本来就有 1~3 个点的波动，卡在 PR 上会频繁误报；检索指标是确定的（同一份索引、同一批问题，数值可复现），适合当合并门禁。
 
